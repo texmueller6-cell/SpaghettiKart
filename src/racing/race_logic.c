@@ -462,6 +462,15 @@ void start_race(void) {
             gPlayers[i].type ^= PLAYER_START_SEQUENCE;
         }
     }
+
+    reset_human_mushroom_charges();
+    if ((gPlayers[0].type & PLAYER_HUMAN) != 0) {
+        s32 win = gItemWindowObjectByPlayerId[0];
+        gPlayers[0].currentItemCopy = ITEM_MUSHROOM;
+        func_800729B4(win, ITEM_MUSHROOM);
+        set_type_object(win, ITEM_MUSHROOM);
+        ((ItemWindowObjects*) &gObjectList[win])->currentItem = ITEM_MUSHROOM;
+    }
 }
 
 f32 func_8028EE8C(s32 arg0) {
