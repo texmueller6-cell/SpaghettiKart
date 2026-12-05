@@ -191,6 +191,7 @@ void update_object_lakitu(s32);
 void func_8007AA44(s32);
 void func_8007ABFC(s32, s32);
 void consume_item(s32);
+void reset_human_mushroom_charges(void);
 s16 func_8007AFB0(s32, s32);
 s32 func_8007B040(s32, s32);
 void func_8007B254(s32, s32);

@@ -2359,6 +2359,12 @@ void func_8007ABFC(s32 playerId, s32 itemId) {
     }
 }
 
+static s32 sHumanMushroomCharges = 20; /* usos de cogumelo por corrida; 0x7FFFFFFF = praticamente infinito */
+
+void reset_human_mushroom_charges(void) {
+    sHumanMushroomCharges = 20;
+}
+
 void consume_item(s32 playerId) {
     UNUSED s32 pad;
     Player* player;
@@ -2382,6 +2388,11 @@ void consume_item(s32 playerId) {
             func_800726CC(objectIndex, 9);
         }
     } else {
+        if (((player->type & PLAYER_HUMAN) != 0) && (player->currentItemCopy == ITEM_MUSHROOM) &&
+            (sHumanMushroomCharges > 0)) {
+            sHumanMushroomCharges--;
+            return; /* mantém o cogumelo */
+        }
         player->currentItemCopy = ITEM_NONE;
         itemWindow->currentItem = ITEM_NONE;
         set_object_timer_state(objectIndex, 0);
