@@ -30,6 +30,8 @@ class MainActivity : SDLActivity() {
 
     private lateinit var preferences: SharedPreferences
     private lateinit var modsButton: Button
+    private lateinit var controlsButton: Button
+    private lateinit var buttonGroup: ViewGroup
 
     private var controlsEnabled = true
     private var menuOpen = false
@@ -64,6 +66,8 @@ class MainActivity : SDLActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Coming back from the Controles screen: pick up any saved layout.
+        ControlsLayout.apply(buttonGroup, ControlsLayout.load(this))
         // Re-sync immediately as well as on the timer, so coming back from the
         // mods manager never leaves the overlay showing a stale menu state.
         syncMenuState()
@@ -100,6 +104,7 @@ class MainActivity : SDLActivity() {
         // Managing mods is a settings action, so it stays out of reach until
         // the menu is up.
         modsButton.visibility = if (open) View.VISIBLE else View.GONE
+        controlsButton.visibility = if (open) View.VISIBLE else View.GONE
 
         if (open) {
             releaseAllInputs()
@@ -139,7 +144,8 @@ class MainActivity : SDLActivity() {
         }
         findViewById<ViewGroup>(android.R.id.content).addView(overlay)
 
-        val buttonGroup = overlay.findViewById<ViewGroup>(R.id.button_group)
+        buttonGroup = overlay.findViewById(R.id.button_group)
+        ControlsLayout.apply(buttonGroup, ControlsLayout.load(this))
 
         overlay.bindButton(R.id.buttonA, ControllerButtons.BUTTON_A)
         overlay.bindButton(R.id.buttonB, ControllerButtons.BUTTON_B)
@@ -160,6 +166,9 @@ class MainActivity : SDLActivity() {
 
         modsButton = overlay.findViewById(R.id.buttonMods)
         modsButton.setOnClickListener { startActivity(Intent(this, ModsActivity::class.java)) }
+
+        controlsButton = overlay.findViewById(R.id.buttonControls)
+        controlsButton.setOnClickListener { startActivity(Intent(this, ControlsLayoutActivity::class.java)) }
 
         setupMenuButton(overlay.findViewById(R.id.buttonMenu))
         setupJoystick(overlay.findViewById(R.id.left_joystick), overlay.findViewById(R.id.left_joystick_knob))

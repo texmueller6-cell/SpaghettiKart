@@ -100,6 +100,13 @@
             android:theme="@android:style/Theme.Material.NoActionBar" />
 
         <activity
+            android:name=".ControlsLayoutActivity"
+            android:exported="false"
+            android:label="@string/controls_title"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <activity
             android:name=".SavesActivity"
             android:exported="false"
             android:label="@string/saves_title"

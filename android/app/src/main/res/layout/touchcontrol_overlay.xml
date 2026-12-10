@@ -7,7 +7,12 @@
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
 
-    <!-- New Grouping Layout -->
+    <!--
+        Everything under button_group is one unit: the user can move and resize
+        the whole pad from the Controles screen (see ControlsLayout).
+        The Menu, Mods and Controles buttons stay outside it so they are always
+        reachable, whatever the pad's position or size.
+    -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/button_group"
         android:layout_width="match_parent"
@@ -186,6 +191,8 @@
         app:layout_constraintStart_toStartOf="parent"
         android:textColor="#25FFFFFF"/>
 
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
     <!-- Menu Button (Escape) -->
     <Button
         android:id="@+id/buttonMenu"
@@ -214,17 +221,35 @@
         app:layout_constraintBottom_toBottomOf="@id/buttonMenu"
         app:layout_constraintStart_toEndOf="@id/buttonMenu"
         app:layout_constraintTop_toTopOf="@id/buttonMenu" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Also only while the in-game menu is open. Opens the pad layout editor. -->
+    <Button
+        android:id="@+id/buttonControls"
+        android:layout_width="wrap_content"
+        android:layout_height="35dp"
+        android:layout_marginStart="8dp"
+        android:minWidth="60dp"
+        android:minHeight="0dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="@drawable/ic_rectangular_button"
+        android:text="@string/controls_button"
+        android:textColor="#25FFFFFF"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/buttonMenu"
+        app:layout_constraintStart_toEndOf="@id/buttonMods"
+        app:layout_constraintTop_toTopOf="@id/buttonMenu" />
 
     <!-- Toggle Button -->
-<Button
-android:id="@+id/buttonToggle"
-android:layout_width="30dp"
-android:layout_height="30dp"
-android:layout_marginEnd="10dp"
-android:layout_marginBottom="10dp"
-android:background="@drawable/ic_show"
-app:layout_constraintBottom_toBottomOf="parent"
-app:layout_constraintEnd_toEndOf="parent" />
+    <Button
+        android:id="@+id/buttonToggle"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/ic_show"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
